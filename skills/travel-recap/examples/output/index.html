@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>京都慢行 · 旅行回顾</title>
+<style>:root{--bg1:#2b1d3a;--bg2:#d9714f;--fg:#fff6ec;--muted:rgba(255,246,236,.72);--accent:#ffd37a;--card:rgba(255,255,255,.12)}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--s:1}
+body{background:#111;font-family:"Noto Sans CJK SC","PingFang SC","Source Han Sans SC","Microsoft YaHei","WenQuanYi Zen Hei",sans-serif}
+.serif,h1,h2{font-family:"Noto Serif CJK SC","Noto Serif SC","Source Han Serif SC","Songti SC","STSong","WenQuanYi Zen Hei",serif}
+.deck{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;width:100vw;height:100vh;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.cell{flex:0 0 100vw;height:100vh;scroll-snap-align:center;display:flex;align-items:center;justify-content:center}
+.frame{width:calc(1080px*var(--s));height:calc(1920px*var(--s));position:relative;overflow:hidden;border-radius:calc(28px*var(--s));box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.frame .slide{transform:scale(var(--s));transform-origin:0 0}
+.ui{position:fixed;bottom:14px;left:0;right:0;display:flex;justify-content:center;gap:8px;pointer-events:none}
+.ui i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.3);transition:.2s}
+.ui i.on{background:#fff;width:22px;border-radius:8px}
+.nav{position:fixed;top:50%;transform:translateY(-50%);font-size:34px;color:#fff;opacity:.55;background:none;border:0;cursor:pointer;padding:20px}
+.nav.l{left:8px}.nav.r{right:8px}
+@media (max-width:700px){.nav{display:none}}
+body.export{background:none}
+body.export .deck{display:block;overflow:visible;width:auto;height:auto}
+body.export .cell{display:block;width:auto;height:auto}
+body.export .frame{width:1080px;height:1920px;border-radius:0;box-shadow:none}
+body.export .frame .slide{transform:none}
+body.export .ui,body.export .nav{display:none}
+
+.slide{width:1080px;height:1920px;position:relative;overflow:hidden;color:var(--fg);
+  background:linear-gradient(165deg,var(--bg1) 0%,var(--bg2) 100%)}
+.content{position:relative;z-index:3;height:100%;display:flex;flex-direction:column;padding:150px 96px 130px}
+.grow{flex:1}
+.orb{position:absolute;border-radius:50%;filter:blur(2px);z-index:1}
+.o1{width:760px;height:760px;right:-260px;top:-200px;background:radial-gradient(circle,var(--accent) 0%,transparent 68%);opacity:.28}
+.o2{width:620px;height:620px;left:-240px;bottom:-180px;background:radial-gradient(circle,var(--accent) 0%,transparent 70%);opacity:.16}
+.photo{position:absolute;inset:0;background-size:cover;background-position:center;z-index:1}
+.shade{position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,.05) 35%,rgba(0,0,0,.72) 100%)}
+.has-photo{color:#fff}
+.has-photo .orb{display:none}
+.eyebrow{font-size:30px;letter-spacing:.32em;color:var(--accent);font-weight:600}
+h1,h2,.story,.summary,.mbody{text-wrap:balance}
+h1,h2{font-weight:700;line-height:1.15}
+h2{font-size:96px;margin-top:44px}
+.rule{width:120px;height:6px;background:var(--accent);border-radius:3px;margin:48px 0 36px}
+.meta{font-size:36px;color:var(--muted);letter-spacing:.06em}
+
+.cover-title{font-size:200px;letter-spacing:.04em;line-height:1.05}
+.tagline{font-size:48px;color:var(--accent);margin-bottom:36px;letter-spacing:.1em}
+.sub{font-size:48px;margin-top:40px;color:var(--fg);opacity:.92}
+.swipe{margin-top:120px;font-size:30px;color:var(--muted);letter-spacing:.2em}
+
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:100px}
+.stat{background:var(--card);border-radius:36px;padding:70px 50px;min-height:420px;display:flex;flex-direction:column;justify-content:center;backdrop-filter:blur(6px)}
+.num{font-family:"Noto Serif CJK SC","WenQuanYi Zen Hei",serif;font-size:170px;font-weight:700;line-height:1;color:var(--accent)}
+.lab{font-size:42px;margin-top:26px;line-height:1.3}
+
+.route{margin-top:80px;align-self:center;overflow:visible}
+.path{fill:none;stroke:var(--accent);stroke-width:5;stroke-dasharray:4 18;stroke-linecap:round;opacity:.9}
+.dot{fill:var(--accent)}
+.dotn{font-size:28px;font-weight:700;fill:var(--bg1)}
+.stopname{font-size:60px;font-weight:700;fill:var(--fg);font-family:"Noto Serif CJK SC","WenQuanYi Zen Hei",serif}
+.stopnote{font-size:34px;fill:var(--fg);opacity:.7}
+
+.city{font-size:120px;margin-top:40px;font-family:"Noto Serif CJK SC","WenQuanYi Zen Hei",serif;font-weight:700;opacity:.95;line-height:1.1}
+.daytitle{font-size:132px;margin-top:0}
+.summary{font-size:44px;line-height:1.6;margin-top:46px;color:var(--fg);opacity:.92}
+.hl{list-style:none;margin-top:56px;display:flex;flex-direction:column;gap:20px}
+.hl li{font-size:40px;padding:26px 36px;border-radius:24px;background:var(--card);backdrop-filter:blur(6px);display:flex;align-items:center;gap:22px}
+.hl li::before{content:"";width:16px;height:16px;border-radius:50%;background:var(--accent);flex:none}
+
+.bignum{font-family:"Noto Serif CJK SC","WenQuanYi Zen Hei",serif;font-size:700px;line-height:.8;color:var(--accent);opacity:.9;margin-top:90px;font-weight:700}
+.hltitle{font-size:112px;margin-top:0}
+.story{font-size:48px;line-height:1.6;margin-top:50px;font-family:"Noto Serif CJK SC","WenQuanYi Zen Hei",serif}
+
+.mh{font-size:104px}
+.mbody{font-size:44px;line-height:1.7;margin-top:56px;opacity:.92}
+.praise-h{margin-top:80px;font-size:34px;letter-spacing:.3em;color:var(--accent);font-weight:600}
+.praise{list-style:none;margin-top:30px;display:flex;flex-direction:column;gap:18px}
+.praise li{font-size:40px;line-height:1.4;padding:24px 34px;border-radius:24px;background:var(--card);backdrop-filter:blur(6px);display:flex;gap:20px}
+.praise li::before{content:"✓";color:var(--accent);font-weight:700;flex:none}
+
+.closing{font-size:120px;text-align:center;letter-spacing:.06em}
+.closing + .rule{align-self:center}
+.slide.closing .meta{text-align:center}
+</style></head>
+<body><div class="deck" id="deck"><div class="cell"><div class="frame"><section class="slide cover" data-name="cover"><div class="orb o1"></div><div class="orb o2"></div><div class="content">
+      <div class="eyebrow">TRAVEL RECAP</div>
+      <div class="grow"></div>
+      <div class="tagline">把红叶留在口袋里</div>
+      <h1 class="cover-title">京都慢行</h1>
+      <div class="sub">京都 · 奈良 · 大阪 四日</div>
+      <div class="rule"></div>
+      <div class="meta">2026.11.14 – 11.17 · 我和阿宁</div>
+      <div class="swipe">向左滑动 →</div></div></section></div></div><div class="cell"><div class="frame"><section class="slide " data-name="stats"><div class="orb o1"></div><div class="orb o2"></div><div class="content">
+      <div class="eyebrow">THE TRIP IN NUMBERS</div>
+      <h2>这趟旅行，<br>用数字说</h2>
+      <div class="stats"><div class="stat"><div class="num">4</div><div class="lab">天</div></div><div class="stat"><div class="num">3</div><div class="lab">座城市</div></div><div class="stat"><div class="num">1</div><div class="lab">次日出前登山</div></div><div class="stat"><div class="num">1</div><div class="lab">早晨，完全留白</div></div></div></div></section></div></div><div class="cell"><div class="frame"><section class="slide " data-name="route"><div class="orb o1"></div><div class="orb o2"></div><div class="content">
+      <div class="eyebrow">THE ROUTE</div>
+      <h2>一路<br>走过的地方</h2>
+      <svg class="route" viewBox="0 0 888 1080" width="888" height="1080">
+        <path d="M190,90.0 C190,315.0 698,315.0 698,540.0 C698,765.0 190,765.0 190,990.0 " class="path"/><circle cx="190" cy="90.0" r="26" class="dot"/><text x="190" y="99.0" text-anchor="middle" class="dotn">1</text><text x="240" y="88.0" text-anchor="start" class="stopname">京都</text><text x="240" y="134.0" text-anchor="start" class="stopnote">Day 1–2</text><circle cx="698" cy="540.0" r="26" class="dot"/><text x="698" y="549.0" text-anchor="middle" class="dotn">2</text><text x="648" y="538.0" text-anchor="end" class="stopname">奈良</text><text x="648" y="584.0" text-anchor="end" class="stopnote">Day 3 上午</text><circle cx="190" cy="990.0" r="26" class="dot"/><text x="190" y="999.0" text-anchor="middle" class="dotn">3</text><text x="240" y="988.0" text-anchor="start" class="stopname">大阪</text><text x="240" y="1034.0" text-anchor="start" class="stopnote">Day 3–4</text></svg></div></section></div></div><div class="cell"><div class="frame"><section class="slide day" data-name="day-01"><div class="orb o1"></div><div class="orb o2"></div><div class="content">
+      <div class="eyebrow">DAY 01 · 11.14</div>
+      <div class="city">京都</div>
+      <div class="grow"></div>
+      <h2 class="daytitle">红叶初见</h2>
+      <p class="summary">住进町屋，傍晚去东福寺。整座山是红的，人声很轻，像是怕惊动它。</p>
+      <ul class="hl"><li>町屋民宿的木格窗</li><li>东福寺傍晚红叶</li><li>锦市场居酒屋收尾</li></ul></div></section></div></div><div class="cell"><div class="frame"><section class="slide day" data-name="day-02"><div class="orb o1"></div><div class="orb o2"></div><div class="content">
+      <div class="eyebrow">DAY 02 · 11.15</div>
+      <div class="city">京都</div>
+      <div class="grow"></div>
+      <h2 class="daytitle">天亮之前</h2>
+      <p class="summary">五点半起床上稻荷山，赶在人潮之前。白天去岚山，夜里回清水寺看点灯。</p>
+      <ul class="hl"><li>日出前的千本鸟居</li><li>岚山竹林与渡月桥</li><li>清水寺夜间点灯</li></ul></div></section></div></div><div class="cell"><div class="frame"><section class="slide day" data-name="day-03"><div class="orb o1"></div><div class="orb o2"></div><div class="content">
+      <div class="eyebrow">DAY 03 · 11.16</div>
+      <div class="city">奈良 → 大阪</div>
+      <div class="grow"></div>
+      <h2 class="daytitle">鹿与霓虹</h2>
+      <p class="summary">上午和鹿一起散步，下午换成道顿堀的灯和章鱼烧。一天里换了两个世界。</p>
+      <ul class="hl"><li>东大寺与奈良公园</li><li>柿叶寿司午餐</li><li>跑跑人下合影</li></ul></div></section></div></div><div class="cell"><div class="frame"><section class="slide day" data-name="day-04"><div class="orb o1"></div><div class="orb o2"></div><div class="content">
+      <div class="eyebrow">DAY 04 · 11.17</div>
+      <div class="city">大阪</div>
+      <div class="grow"></div>
+      <h2 class="daytitle">留白的早晨</h2>
+      <p class="summary">什么也不排。泡了很久的汤，把前三天的脚酸都泡掉，然后安静地去机场。</p>
+      <ul class="hl"><li>温泉酒店泡汤</li><li>不赶时间的午餐</li></ul></div></section></div></div><div class="cell"><div class="frame"><section class="slide highlight" data-name="highlight-1"><div class="orb o1"></div><div class="orb o2"></div><div class="content">
+      <div class="eyebrow">HIGHLIGHT 1/3 · DAY 02</div>
+      <div class="bignum">1</div>
+      <div class="grow"></div>
+      <h2 class="hltitle">千本鸟居的清晨</h2>
+      <p class="story">“天还没亮就上山，整条鸟居路只有我们两个人的脚步声。”</p></div></section></div></div><div class="cell"><div class="frame"><section class="slide highlight" data-name="highlight-2"><div class="orb o1"></div><div class="orb o2"></div><div class="content">
+      <div class="eyebrow">HIGHLIGHT 2/3 · DAY 02</div>
+      <div class="bignum">2</div>
+      <div class="grow"></div>
+      <h2 class="hltitle">清水寺的点灯夜</h2>
+      <p class="story">“红叶被灯照亮的那一刻，旁边的人都不说话了。”</p></div></section></div></div><div class="cell"><div class="frame"><section class="slide highlight" data-name="highlight-3"><div class="orb o1"></div><div class="orb o2"></div><div class="content">
+      <div class="eyebrow">HIGHLIGHT 3/3 · DAY 03</div>
+      <div class="bignum">3</div>
+      <div class="grow"></div>
+      <h2 class="hltitle">道顿堀的跑跑人</h2>
+      <p class="story">“刚从安静的奈良出来，忽然被霓虹和章鱼烧的香气撞了满怀。”</p></div></section></div></div><div class="cell"><div class="frame"><section class="slide " data-name="meaning"><div class="orb o1"></div><div class="orb o2"></div><div class="content">
+      <div class="eyebrow">WHAT IT MEANT</div>
+      <h2 class="mh">我们第一次，没有赶路</h2>
+      <p class="mbody">四天只在三座城市之间移动，最后一天什么也没排。这趟旅行的意义不在于去了多少地方，而在于终于有时间和彼此慢慢待着。</p>
+      <div class="praise-h">值得称道</div>
+      <ul class="praise"><li>日出前登山，避开了整座山的人潮</li><li>红叶季夜访清水寺，一次看到两种光</li><li>三天紧凑后，第四天只留一件事：泡汤</li><li>古寺与霓虹同一天，反差就是惊喜</li></ul></div></section></div></div><div class="cell"><div class="frame"><section class="slide closing" data-name="closing"><div class="orb o1"></div><div class="orb o2"></div><div class="content">
+      <div class="grow"></div>
+      <h1 class="closing">下一站，等你</h1>
+      <div class="rule"></div>
+      <div class="meta">— 2026 · 秋</div>
+      <div class="grow"></div></div></section></div></div></div>
+<button class="nav l">‹</button><button class="nav r">›</button><div class="ui"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<script>
+const deck=document.getElementById('deck'),cells=[...document.querySelectorAll('.cell')],dots=[...document.querySelectorAll('.ui i')];
+function fit(){const s=Math.min(innerWidth/1080,innerHeight/1920)*(innerWidth<700?1:.96);document.documentElement.style.setProperty('--s',s)}
+if(location.search.includes('export=1')){document.body.classList.add('export');document.documentElement.style.setProperty('--s',1)}
+else{fit();addEventListener('resize',fit)}
+function go(i){i=Math.max(0,Math.min(cells.length-1,i));cells[i].scrollIntoView({behavior:'smooth',inline:'center'})}
+function cur(){return Math.round(deck.scrollLeft/innerWidth)}
+deck.addEventListener('scroll',()=>{const c=cur();dots.forEach((d,i)=>d.classList.toggle('on',i===c))});
+addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' ')go(cur()+1);if(e.key==='ArrowLeft')go(cur()-1)});
+document.querySelector('.nav.l').onclick=()=>go(cur()-1);document.querySelector('.nav.r').onclick=()=>go(cur()+1);
+dots[0]&&dots[0].classList.add('on');
+</script></body></html>
