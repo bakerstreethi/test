@@ -1,0 +1,120 @@
+{
+ "items": [
+  {
+   "id": "p01",
+   "type": "photo",
+   "src": "media/p01.jpg",
+   "w": 2000,
+   "h": 1500,
+   "taken_at": "2026-11-14T16:45",
+   "orig": "IMG_0102.jpg",
+   "brightness": 0.33,
+   "dominant": "#75463b"
+  },
+  {
+   "id": "p02",
+   "type": "photo",
+   "src": "media/p02.jpg",
+   "w": 1600,
+   "h": 2000,
+   "taken_at": "2026-11-14T18:20",
+   "orig": "IMG_0101.jpg",
+   "brightness": 0.38,
+   "dominant": "#8d5d3c"
+  },
+  {
+   "id": "p03",
+   "type": "photo",
+   "src": "media/p03.jpg",
+   "w": 1600,
+   "h": 2000,
+   "taken_at": "2026-11-15T05:42",
+   "orig": "IMG_0103.jpg",
+   "brightness": 0.39,
+   "dominant": "#984d45"
+  },
+  {
+   "id": "p04",
+   "type": "photo",
+   "src": "media/p04.jpg",
+   "w": 1600,
+   "h": 2000,
+   "taken_at": "2026-11-15T10:30",
+   "orig": "IMG_0104.jpg",
+   "brightness": 0.46,
+   "dominant": "#54875d"
+  },
+  {
+   "id": "p05",
+   "type": "photo",
+   "src": "media/p05.jpg",
+   "w": 2000,
+   "h": 1500,
+   "taken_at": "2026-11-15T19:10",
+   "orig": "IMG_0105.jpg",
+   "brightness": 0.14,
+   "dominant": "#351e29"
+  },
+  {
+   "id": "p06",
+   "type": "photo",
+   "src": "media/p06.jpg",
+   "w": 2000,
+   "h": 1500,
+   "taken_at": "2026-11-16T09:50",
+   "orig": "IMG_0106.jpg",
+   "brightness": 0.65,
+   "dominant": "#94b38e"
+  },
+  {
+   "id": "p07",
+   "type": "photo",
+   "src": "media/p07.jpg",
+   "w": 1600,
+   "h": 2000,
+   "taken_at": "2026-11-16T20:30",
+   "orig": "IMG_0107.jpg",
+   "brightness": 0.19,
+   "dominant": "#452250"
+  },
+  {
+   "id": "p08",
+   "type": "photo",
+   "src": "media/p08.jpg",
+   "w": 2000,
+   "h": 1500,
+   "taken_at": "2026-11-17T09:15",
+   "orig": "IMG_0108.jpg",
+   "brightness": 0.52,
+   "dominant": "#6f8e92"
+  },
+  {
+   "id": "v01",
+   "type": "video",
+   "src": "media/v01.mp4",
+   "webm": "media/v01.webm",
+   "poster": "media/v01.jpg",
+   "w": 720,
+   "h": 1280,
+   "duration": 6.0,
+   "taken_at": "2026-12-08T10:58",
+   "orig": "MOV_0201.mp4",
+   "brightness": 0.14,
+   "dominant": "#391a34"
+  },
+  {
+   "id": "v02",
+   "type": "video",
+   "src": "media/v02.mp4",
+   "webm": "media/v02.webm",
+   "poster": "media/v02.jpg",
+   "w": 720,
+   "h": 1280,
+   "duration": 6.0,
+   "taken_at": "2026-12-08T10:58",
+   "orig": "MOV_0202.mp4",
+   "brightness": 0.07,
+   "dominant": "#160b43"
+  }
+ ]
+}
